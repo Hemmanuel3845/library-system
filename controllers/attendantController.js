@@ -104,4 +104,64 @@ const getMe = async (req, res) => {
   res.status(200).json({ success: true, data: req.attendant });
 };
 
-module.exports = { createAttendant, getAllAttendants, loginAttendant, getMe };
+// @desc    Get attendant by ID
+// @route   GET /api/attendants/:id
+const getAttendantById = async (req, res) => {
+  try {
+    const attendant = await LibraryAttendant.findById(req.params.id);
+    if (!attendant) {
+      return res.status(404).json({ success: false, message: "Attendant not found" });
+    }
+    res.status(200).json({ success: true, data: attendant });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+// @desc    Update attendant
+// @route   PUT /api/attendants/:id
+const updateAttendant = async (req, res) => {
+  try {
+    const { name, email, role } = req.body;
+
+    const attendant = await LibraryAttendant.findByIdAndUpdate(
+      req.params.id,
+      { name, email, role },
+      { new: true, runValidators: true }
+    );
+
+    if (!attendant) {
+      return res.status(404).json({ success: false, message: "Attendant not found" });
+    }
+
+    res.status(200).json({ success: true, data: attendant });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+// @desc    Delete attendant
+// @route   DELETE /api/attendants/:id
+const deleteAttendant = async (req, res) => {
+  try {
+    const attendant = await LibraryAttendant.findByIdAndDelete(req.params.id);
+    if (!attendant) {
+      return res.status(404).json({ success: false, message: "Attendant not found" });
+    }
+    res.status(200).json({ success: true, message: "Attendant deleted successfully" });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};  
+
+
+module.exports = {
+  createAttendant,
+  getAllAttendants,
+  loginAttendant,
+  getMe,
+  getAttendantById,
+  updateAttendant,
+  deleteAttendant,
+};
+

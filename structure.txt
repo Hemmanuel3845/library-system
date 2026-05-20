@@ -1,0 +1,37 @@
+Folder PATH listing
+Volume serial number is BC75-DA0C
+C:.
+|   .env
+|   .env.example
+|   .gitignore
+|   package-lock.json
+|   package.json
+|   README.md
+|   server.js
+|   structure.txt
+|   
++---config
+|       db.js
+|       
++---controllers
+|       attendantController.js
+|       authorController.js
+|       bookController.js
+|       studentController.js
+|       
++---middleware
+|       auth.js
+|       validators.js
+|       
++---models
+|       Author.js
+|       Book.js
+|       LibraryAttendant.js
+|       Student.js
+           
+\---routes
+        attendantRoutes.js
+        authorRoutes.js
+        bookRoutes.js
+        studentRoutes.js
+        
